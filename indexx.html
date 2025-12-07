@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Triangle Area Calculator</title>
+</head>
+<body>
+
+<h2>Triangle Area Calculator (Python Backend)</h2>
+
+<input id="a" type="number" placeholder="Enter side A"><br><br>
+<input id="b" type="number" placeholder="Enter side B"><br><br>
+<input id="c" type="number" placeholder="Enter side C"><br><br>
+
+<button onclick="calculate()">Calculate Area</button>
+
+<p id="result"></p>
+
+<script>
+async function calculate() {
+    const a = document.getElementById("a").value;
+    const b = document.getElementById("b").value;
+    const c = document.getElementById("c").value;
+
+    const response = await fetch("http://127.0.0.1:5000/triangle-area", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ a, b, c })
+    });
+
+    const data = await response.json();
+    document.getElementById("result").innerText = "Area: " + data.area;
+}
+</script>
+
+</body>
+</html>
